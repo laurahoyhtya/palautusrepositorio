@@ -10,7 +10,13 @@ From `viikko6/query-language`, run the example with:
 python src/index.py
 ```
 
-Use Python 3.14 or newer, as required by `pyproject.toml`. The example fetches NHL player data from a remote URL, so it needs network access. This project has no configured build, test, or lint commands and currently contains no test suite.
+Use Python 3.14 or newer, as required by `pyproject.toml`. The example fetches NHL player data from a remote URL, so it needs network access. The project has no configured build, test, or lint commands; unit tests use Python's standard-library `unittest`.
+
+Run the unit tests with:
+
+```sh
+PYTHONPATH=src python -m unittest discover -s tests
+```
 
 ## Architecture
 
@@ -18,6 +24,7 @@ Use Python 3.14 or newer, as required by `pyproject.toml`. The example fetches N
 - `src/statistics.py` loads and retains the reader's player list when `Statistics` is constructed. Its `matches` method filters that list by calling a matcher's `test(player)` method.
 - `src/matchers.py` provides individual predicates (`PlaysIn`, `HasAtLeast`, `HasFewerThan`) and compositors (`And`, `Or`, `Not`); `All` matches every player.
 - `src/query_builder.py` builds those matchers into queries. `src/index.py` demonstrates direct matcher composition and fluent queries against the same `Statistics` interface.
+- `src/query_parser.py` parses string queries into matcher trees using `QueryBuilder`, with `and` binding more strongly than `or`.
 
 ## Project conventions
 
