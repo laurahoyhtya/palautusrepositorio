@@ -14,7 +14,11 @@ class SummaKomento:
         self._arvo = arvo
 
     def suorita(self):
+        self._vanha_arvo = self._sovelluslogiikka.arvo()
         self._sovelluslogiikka.plus(self._arvo)
+
+    def kumoa(self):
+        self._sovelluslogiikka.aseta_arvo(self._vanha_arvo)
 
 
 class ErotusKomento:
@@ -23,7 +27,11 @@ class ErotusKomento:
         self._arvo = arvo
 
     def suorita(self):
+        self._vanha_arvo = self._sovelluslogiikka.arvo()
         self._sovelluslogiikka.miinus(self._arvo)
+
+    def kumoa(self):
+        self._sovelluslogiikka.aseta_arvo(self._vanha_arvo)
 
 
 class NollausKomento:
@@ -31,7 +39,11 @@ class NollausKomento:
         self._sovelluslogiikka = sovelluslogiikka
 
     def suorita(self):
+        self._vanha_arvo = self._sovelluslogiikka.arvo()
         self._sovelluslogiikka.nollaa()
+
+    def kumoa(self):
+        self._sovelluslogiikka.aseta_arvo(self._vanha_arvo)
 
 
 class KomentoTehdas:
@@ -51,6 +63,7 @@ class Kayttoliittyma:
     def __init__(self, sovelluslogiikka, root):
         self._sovelluslogiikka = sovelluslogiikka
         self._komento_tehdas = KomentoTehdas(sovelluslogiikka)
+        self._edellinen_komento = None
         self._root = root
 
     def kaynnista(self):
@@ -79,11 +92,19 @@ class Kayttoliittyma:
             command=lambda: self._suorita_komento(Komento.NOLLAUS)
         )
 
+        self._kumoa_painike = ttk.Button(
+            master=self._root,
+            text="Kumoa",
+            state=constants.DISABLED,
+            command=self._kumoa
+        )
+
         tulos_teksti.grid(columnspan=4)
         self._syote_kentta.grid(columnspan=4, sticky=(constants.E, constants.W))
         summa_painike.grid(row=2, column=0)
         erotus_painike.grid(row=2, column=1)
         self._nollaus_painike.grid(row=2, column=2)
+        self._kumoa_painike.grid(row=2, column=3)
 
     def _suorita_komento(self, komento):
         arvo = 0
@@ -93,12 +114,23 @@ class Kayttoliittyma:
         except Exception:
             pass
 
-        self._komento_tehdas.luo_komento(komento, arvo).suorita()
+        self._edellinen_komento = self._komento_tehdas.luo_komento(komento, arvo)
+        self._edellinen_komento.suorita()
+        self._kumoa_painike["state"] = constants.NORMAL
 
+        self._paivita_naytto()
+        self._syote_kentta.delete(0, constants.END)
+
+    def _kumoa(self):
+        self._edellinen_komento.kumoa()
+        self._edellinen_komento = None
+        self._kumoa_painike["state"] = constants.DISABLED
+        self._paivita_naytto()
+
+    def _paivita_naytto(self):
         if self._sovelluslogiikka.arvo() == 0:
             self._nollaus_painike["state"] = constants.DISABLED
         else:
             self._nollaus_painike["state"] = constants.NORMAL
 
-        self._syote_kentta.delete(0, constants.END)
         self._arvo_var.set(self._sovelluslogiikka.arvo())
