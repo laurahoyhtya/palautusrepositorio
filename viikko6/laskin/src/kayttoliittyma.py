@@ -63,7 +63,7 @@ class Kayttoliittyma:
     def __init__(self, sovelluslogiikka, root):
         self._sovelluslogiikka = sovelluslogiikka
         self._komento_tehdas = KomentoTehdas(sovelluslogiikka)
-        self._edellinen_komento = None
+        self._komennot = []
         self._root = root
 
     def kaynnista(self):
@@ -114,17 +114,21 @@ class Kayttoliittyma:
         except Exception:
             pass
 
-        self._edellinen_komento = self._komento_tehdas.luo_komento(komento, arvo)
-        self._edellinen_komento.suorita()
+        suoritettava_komento = self._komento_tehdas.luo_komento(komento, arvo)
+        suoritettava_komento.suorita()
+        self._komennot.append(suoritettava_komento)
         self._kumoa_painike["state"] = constants.NORMAL
 
         self._paivita_naytto()
         self._syote_kentta.delete(0, constants.END)
 
     def _kumoa(self):
-        self._edellinen_komento.kumoa()
-        self._edellinen_komento = None
-        self._kumoa_painike["state"] = constants.DISABLED
+        self._komennot[-1].kumoa()
+        self._komennot.pop()
+        if self._komennot:
+            self._kumoa_painike["state"] = constants.NORMAL
+        else:
+            self._kumoa_painike["state"] = constants.DISABLED
         self._paivita_naytto()
 
     def _paivita_naytto(self):
