@@ -11,8 +11,8 @@ PELIMUODOT = {
 
 
 def luo_peli(valinta):
-    for tunnus, (_, pelin_luokka) in PELIMUODOT.items():
-        if valinta.endswith(tunnus):
-            return pelin_luokka()
+    if valinta not in PELIMUODOT:
+        return None
 
-    return None
+    _, pelin_luokka = PELIMUODOT[valinta]
+    return pelin_luokka()
