@@ -41,37 +41,69 @@ Improved AI Round Updates Moves And Score
     ...    Edellinen kierros:\\s*Pelaaja 1 valitsi\\s*Paperi ja\\s*Pelaaja 2 valitsi\\s*Kivi\\.
     Score Should Be    ${page}    1    0    0
 
-First Player Reaches Five Wins And Game Stops
-    Start Game    b
-    Submit Move    s
-    Submit Move    k
-    Submit Move    p
-    Submit Move    s
-    ${page}=    Submit Move    k
+First Player Needs Three Wins And A Two-Point Lead
+    Start Game    a
+    Play Player Versus Player Round    k    s
+    ${page}=    Play Player Versus Player Round    k    s
+
+    Should Not Contain    ${page}    Peli päättyi!
+    Score Should Be    ${page}    2    0    0
+
+    ${page}=    Play Player Versus Player Round    k    s
 
     Should Contain    ${page}    Peli päättyi!
-    Should Contain    ${page}    Pelaaja 1 saavutti viisi voittoa.
+    Should Contain    ${page}    Pelaaja 1 voitti pelin vähintään kolmella voitolla
     Should Contain    ${page}    Valitse uusi peli
     Should Not Contain    ${page}    Tee siirto
-    Score Should Be    ${page}    5    0    0
+    Score Should Be    ${page}    3    0    0
 
     ${page}=    Submit Move    s
     Should Contain    ${page}    Peli on jo päättynyt.
-    Score Should Be    ${page}    5    0    0
+    Score Should Be    ${page}    3    0    0
 
-Second Player Reaches Five Wins
-    Start Game    b
-    Submit Move    k
-    Submit Move    p
-    Submit Move    s
-    Submit Move    k
-    ${page}=    Submit Move    p
+Second Player Needs Three Wins And A Two-Point Lead
+    Start Game    a
+    Play Player Versus Player Round    k    p
+    Play Player Versus Player Round    k    p
+    ${page}=    Play Player Versus Player Round    k    p
 
-    Should Contain    ${page}    Pelaaja 2 saavutti viisi voittoa.
+    Should Contain    ${page}    Pelaaja 2 voitti pelin vähintään kolmella voitolla
     Should Not Contain    ${page}    Tee siirto
-    Score Should Be    ${page}    0    5    0
+    Score Should Be    ${page}    0    3    0
 
-Tied Rounds Do Not Count Toward Five Wins
+Three Wins With One-Point Lead Does Not End Game For First Player
+    Start Game    a
+    Play Player Versus Player Round    k    s
+    Play Player Versus Player Round    k    s
+    Play Player Versus Player Round    k    p
+    Play Player Versus Player Round    k    p
+    ${page}=    Play Player Versus Player Round    k    s
+
+    Should Not Contain    ${page}    Peli päättyi!
+    Should Contain    ${page}    Tee siirto
+    Score Should Be    ${page}    3    2    0
+
+    ${page}=    Play Player Versus Player Round    k    s
+    Should Contain    ${page}    Peli päättyi!
+    Score Should Be    ${page}    4    2    0
+
+Three Wins With One-Point Lead Does Not End Game For Second Player
+    Start Game    a
+    Play Player Versus Player Round    k    p
+    Play Player Versus Player Round    k    p
+    Play Player Versus Player Round    k    s
+    Play Player Versus Player Round    k    s
+    ${page}=    Play Player Versus Player Round    k    p
+
+    Should Not Contain    ${page}    Peli päättyi!
+    Should Contain    ${page}    Tee siirto
+    Score Should Be    ${page}    2    3    0
+
+    ${page}=    Play Player Versus Player Round    k    p
+    Should Contain    ${page}    Peli päättyi!
+    Score Should Be    ${page}    2    4    0
+
+Tied Rounds Do Not Count Toward The Win Threshold
     Start Game    a
     FOR    ${ties}    IN RANGE    1    6
         Submit Move    k
@@ -161,6 +193,12 @@ Submit Move
     ${response}=    GET On Session    ${SESSION}    /peli
     Status Should Be    200    ${response}
     RETURN    ${response.text}
+
+Play Player Versus Player Round
+    [Arguments]    ${first_move}    ${second_move}
+    Submit Move    ${first_move}
+    ${page}=    Submit Move    ${second_move}
+    RETURN    ${page}
 
 Score Should Be
     [Arguments]    ${page}    ${player_one}    ${player_two}    ${ties}
