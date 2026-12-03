@@ -151,6 +151,12 @@ h1 {
   cursor: pointer;
 }
 
+.move-option:has(input:checked) {
+  border-color: #174f91;
+  color: #173a68;
+  background: #eaf3ff;
+}
+
 .message {
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
