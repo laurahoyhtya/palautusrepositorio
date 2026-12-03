@@ -1,0 +1,33 @@
+- main [ref=f3e2]:
+  - link "Kivi-paperi-sakset" [ref=f3e4] [cursor=pointer]:
+    - /url: /
+  - paragraph [ref=f3e6]: Siirrä vuoro toiselle pelaajalle.
+  - generic [ref=f3e7]:
+    - heading "Ihmistä vastaan" [level=1] [ref=f3e8]
+    - region "Pelitilanne" [ref=f3e9]:
+      - heading "Pelitilanne" [level=2] [ref=f3e10]
+      - generic [ref=f3e11]:
+        - generic [ref=f3e12]:
+          - term [ref=f3e13]: Pelaaja 1
+          - definition [ref=f3e14]: "0"
+        - generic [ref=f3e15]:
+          - term [ref=f3e16]: Pelaaja 2
+          - definition [ref=f3e17]: "0"
+        - generic [ref=f3e18]:
+          - term [ref=f3e19]: Tasapelit
+          - definition [ref=f3e20]: "0"
+    - heading "Toisen pelaajan vuoro" [level=2] [ref=f3e21]
+    - paragraph [ref=f3e22]: Ensimmäinen pelaaja on tehnyt siirtonsa. Siirrä vuoro toiselle pelaajalle.
+    - generic [ref=f3e23]:
+      - group "Valitse siirto" [ref=f3e24]:
+        - generic [ref=f3e26] [cursor=pointer]:
+          - radio "Kivi" [ref=f3e27]
+          - generic [ref=f3e28]: Kivi
+        - generic [ref=f3e29] [cursor=pointer]:
+          - radio "Paperi" [ref=f3e30]
+          - generic [ref=f3e31]: Paperi
+        - generic [ref=f3e32] [cursor=pointer]:
+          - radio "Sakset" [ref=f3e33]
+          - generic [ref=f3e34]: Sakset
+      - button "Tee siirto" [ref=f3e35] [cursor=pointer]
+    - button "Lopeta peli" [ref=f3e37] [cursor=pointer]

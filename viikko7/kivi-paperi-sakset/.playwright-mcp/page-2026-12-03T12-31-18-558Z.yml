@@ -1,0 +1,31 @@
+- main [ref=f17e2]:
+  - link "Kivi-paperi-sakset" [ref=f17e4] [cursor=pointer]:
+    - /url: /
+  - generic [ref=f17e5]:
+    - heading "Tekoälyä vastaan" [level=1] [ref=f17e6]
+    - region "Pelitilanne" [ref=f17e7]:
+      - heading "Pelitilanne" [level=2] [ref=f17e8]
+      - generic [ref=f17e9]:
+        - generic [ref=f17e10]:
+          - term [ref=f17e11]: Pelaaja 1
+          - definition [ref=f17e12]: "0"
+        - generic [ref=f17e13]:
+          - term [ref=f17e14]: Pelaaja 2
+          - definition [ref=f17e15]: "0"
+        - generic [ref=f17e16]:
+          - term [ref=f17e17]: Tasapelit
+          - definition [ref=f17e18]: "0"
+    - heading "Sinun vuorosi" [level=2] [ref=f17e19]
+    - generic [ref=f17e20]:
+      - group "Valitse siirto" [ref=f17e21]:
+        - generic [ref=f17e23] [cursor=pointer]:
+          - radio "Kivi" [ref=f17e24]
+          - generic [ref=f17e25]: Kivi
+        - generic [ref=f17e26] [cursor=pointer]:
+          - radio "Paperi" [ref=f17e27]
+          - generic [ref=f17e28]: Paperi
+        - generic [ref=f17e29] [cursor=pointer]:
+          - radio "Sakset" [ref=f17e30]
+          - generic [ref=f17e31]: Sakset
+      - button "Tee siirto" [ref=f17e32] [cursor=pointer]
+    - button "Lopeta peli" [ref=f17e34] [cursor=pointer]
