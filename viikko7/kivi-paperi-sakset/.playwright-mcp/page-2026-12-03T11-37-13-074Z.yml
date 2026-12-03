@@ -1,0 +1,11 @@
+- main [ref=f5e2]:
+  - link "Kivi-paperi-sakset" [ref=f5e4] [cursor=pointer]:
+    - /url: /
+  - paragraph [ref=f5e6]: Peli päättyi.
+  - generic [ref=f5e7]:
+    - heading "Valitse pelimuoto" [level=1] [ref=f5e8]
+    - paragraph [ref=f5e9]: Valitse vastustaja ja aloita uusi peli.
+    - generic [ref=f5e10]:
+      - button "Ihmistä vastaan" [ref=f5e12] [cursor=pointer]
+      - button "Tekoälyä vastaan" [ref=f5e14] [cursor=pointer]
+      - button "Parannettua tekoälyä vastaan" [ref=f5e16] [cursor=pointer]

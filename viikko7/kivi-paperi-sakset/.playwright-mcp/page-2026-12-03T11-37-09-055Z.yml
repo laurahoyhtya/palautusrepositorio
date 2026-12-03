@@ -1,0 +1,22 @@
+- main [ref=f4e2]:
+  - link "Kivi-paperi-sakset" [ref=f4e4] [cursor=pointer]:
+    - /url: /
+  - generic [ref=f4e5]:
+    - heading "Tekoälyä vastaan" [level=1] [ref=f4e6]
+    - region "Pelitilanne" [ref=f4e7]:
+      - heading "Pelitilanne" [level=2] [ref=f4e8]
+      - generic [ref=f4e9]:
+        - generic [ref=f4e10]:
+          - term [ref=f4e11]: Pelaaja 1
+          - definition [ref=f4e12]: "0"
+        - generic [ref=f4e13]:
+          - term [ref=f4e14]: Pelaaja 2
+          - definition [ref=f4e15]: "3"
+        - generic [ref=f4e16]:
+          - term [ref=f4e17]: Tasapelit
+          - definition [ref=f4e18]: "0"
+    - paragraph [ref=f4e19]: "Edellinen kierros: Pelaaja 1 valitsi Sakset ja Pelaaja 2 valitsi Kivi."
+    - generic [ref=f4e20]:
+      - heading "Peli päättyi!" [level=2] [ref=f4e21]
+      - paragraph [ref=f4e22]: Pelaaja 2 voitti pelin vähintään kolmella voitolla ja kahden voiton johdolla.
+    - button "Valitse uusi peli" [ref=f4e24] [cursor=pointer]
