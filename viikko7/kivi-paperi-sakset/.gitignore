@@ -12,6 +12,7 @@ htmlcov/
 coverage.xml
 
 # Robot Framework
+results/
 output.xml
 log.html
 report.html

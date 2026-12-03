@@ -4,8 +4,10 @@
 
 - This is a `uv` project and requires Python 3.14 or newer (`.python-version` is `3.14`).
 - Run the game from the project root with `uv run python src/index.py`.
-- Run the web interface from the project root with `uv run python src/web_app.py`; it binds to `127.0.0.1:8000`.
-- There are no build or lint commands. Automated tests are intentionally deferred until the user has reviewed and committed the UI; future tests should use Robot Framework.
+- Run the web interface from the project root with `uv run python src/web_app.py`; it binds to `127.0.0.1:8000`. Keep it running in one terminal while running Robot tests in another.
+- Run the full HTTP acceptance suite with `uv run robotcode robot -d results tests/`.
+- Run one test by long name with `uv run robotcode robot -d results -bl 'Tests.Web Ui.Home Page Lists All Game Modes' tests/`.
+- There are no build or lint commands. Robot tests use RequestsLibrary to exercise server-rendered pages, form routes, game modes, and session behavior; they do not drive a browser.
 
 ## Architecture
 
@@ -18,6 +20,7 @@
 ## Codebase conventions
 
 - Python modules are flat under `src/` and imported by module name (for example, `from tuomari import Tuomari`). Keep Flask templates in `src/templates/` and static files in `src/static/`.
+- Robot Framework HTTP acceptance tests live in `tests/`; run them against the local server at `http://127.0.0.1:8000`.
 - Names and console messages are in Finnish. The move abbreviations are `k` (kivi/rock), `p` (paperi/paper), and `s` (sakset/scissors); validation, AI strategies, and scoring rely on these exact values.
 - Add game modes through `pelin_tehdas.PELIMUODOT` and the existing `KiviPaperiSakset` subclasses. Keep move validation, round scoring, and AI behavior in the shared game classes; do not duplicate game rules in Flask routes or templates.
 - AI strategies expose `anna_siirto()` and `aseta_siirto(siirto)`; preserve the adapter pattern so game flow can reuse alternate strategies.
