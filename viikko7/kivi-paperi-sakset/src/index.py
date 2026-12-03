@@ -14,7 +14,8 @@ def main():
             break
 
         print(
-            "Peli loppuu, kun siirto on virheellinen tai jompikumpi pelaajista saavuttaa viisi voittoa."
+            "Peli loppuu, kun siirto on virheellinen tai toisella pelaajalla on "
+            "vähintään kolme voittoa ja kahden voiton johto."
         )
         peli.pelaa()
 

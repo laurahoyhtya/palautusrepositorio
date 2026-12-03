@@ -36,7 +36,10 @@
     {% if pelisessio.peli.peli_ohi %}
       <section class="game-over" aria-live="polite">
         <h2>Peli päättyi!</h2>
-        <p>Pelaaja {{ pelisessio.peli.voittaja }} saavutti viisi voittoa.</p>
+        <p>
+          Pelaaja {{ pelisessio.peli.voittaja }} voitti pelin vähintään kolmella voitolla
+          ja kahden voiton johdolla.
+        </p>
       </section>
     {% else %}
       {% if pelisessio.peli.toinen_pelaaja_on_ihminen

@@ -12,7 +12,8 @@ SIIRTOJEN_NIMET = {
 
 class KiviPaperiSakset(ABC):
     toinen_pelaaja_on_ihminen = False
-    VOITTOON_TARVITTAVAT_PISTEET = 5
+    VOITTOON_TARVITTAVAT_PISTEET = 3
+    VOITTOON_TARVITTAVA_JOHTO = 2
 
     def __init__(self):
         self._tuomari = Tuomari()
@@ -27,9 +28,17 @@ class KiviPaperiSakset(ABC):
 
     @property
     def voittaja(self):
-        if self._tuomari.ekan_pisteet >= self.VOITTOON_TARVITTAVAT_PISTEET:
+        ekan_pisteet = self._tuomari.ekan_pisteet
+        tokan_pisteet = self._tuomari.tokan_pisteet
+        if (
+            ekan_pisteet >= self.VOITTOON_TARVITTAVAT_PISTEET
+            and ekan_pisteet - tokan_pisteet >= self.VOITTOON_TARVITTAVA_JOHTO
+        ):
             return 1
-        if self._tuomari.tokan_pisteet >= self.VOITTOON_TARVITTAVAT_PISTEET:
+        if (
+            tokan_pisteet >= self.VOITTOON_TARVITTAVAT_PISTEET
+            and tokan_pisteet - ekan_pisteet >= self.VOITTOON_TARVITTAVA_JOHTO
+        ):
             return 2
         return None
 
