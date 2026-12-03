@@ -1,14 +1,12 @@
-from pelin_tehdas import luo_peli
+from pelin_tehdas import PELIMUODOT, luo_peli
 
 
 def main():
     while True:
-        print("Valitse pelataanko"
-              "\n (a) Ihmistä vastaan"
-              "\n (b) Tekoälyä vastaan"
-              "\n (c) Parannettua tekoälyä vastaan"
-              "\nMuilla valinnoilla lopetetaan"
-              )
+        print("Valitse pelataanko")
+        for tunnus, (nimi, _) in PELIMUODOT.items():
+            print(f" ({tunnus}) {nimi}")
+        print("Muilla valinnoilla lopetetaan")
 
         peli = luo_peli(input())
 

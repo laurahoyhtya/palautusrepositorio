@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Valitse pelimuoto – Kivi-paperi-sakset{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>Valitse pelimuoto</h1>
+    <p>Valitse vastustaja ja aloita uusi peli.</p>
+    <div class="mode-list">
+      {% for tunnus, (nimi, _) in pelimuodot.items() %}
+        <form action="{{ url_for('aloita_peli') }}" method="post">
+          <button class="button button-primary mode-button" type="submit"
+                  name="pelimuoto" value="{{ tunnus }}">
+            {{ nimi }}
+          </button>
+        </form>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

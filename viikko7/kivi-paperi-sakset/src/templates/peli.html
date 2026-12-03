@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pelimuodon_nimi }} – Kivi-paperi-sakset{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <h1>{{ pelimuodon_nimi }}</h1>
+
+    <section class="score" aria-labelledby="score-heading">
+      <h2 id="score-heading">Pelitilanne</h2>
+      <dl class="score-grid">
+        <div>
+          <dt>Pelaaja 1</dt>
+          <dd>{{ pelisessio.peli.tulos.ekan_pisteet }}</dd>
+        </div>
+        <div>
+          <dt>Pelaaja 2</dt>
+          <dd>{{ pelisessio.peli.tulos.tokan_pisteet }}</dd>
+        </div>
+        <div>
+          <dt>Tasapelit</dt>
+          <dd>{{ pelisessio.peli.tulos.tasapelit }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    {% if pelisessio.viimeisin_kierros %}
+      <p class="last-round" aria-live="polite">
+        Edellinen kierros: Pelaaja 1 valitsi
+        {{ siirtojen_nimet[pelisessio.viimeisin_kierros[0]] }} ja
+        Pelaaja 2 valitsi
+        {{ siirtojen_nimet[pelisessio.viimeisin_kierros[1]] }}.
+      </p>
+    {% endif %}
+
+    {% if pelisessio.peli.toinen_pelaaja_on_ihminen
+          and pelisessio.ensimmainen_siirto is not none %}
+      <h2>Toisen pelaajan vuoro</h2>
+      <p>Ensimmäinen pelaaja on tehnyt siirtonsa. Siirrä vuoro toiselle pelaajalle.</p>
+    {% elif pelisessio.peli.toinen_pelaaja_on_ihminen %}
+      <h2>Ensimmäisen pelaajan vuoro</h2>
+    {% else %}
+      <h2>Sinun vuorosi</h2>
+    {% endif %}
+
+    <form class="move-form" action="{{ url_for('pelaa_siirto') }}" method="post">
+      <fieldset>
+        <legend>Valitse siirto</legend>
+        {% for tunnus, nimi in siirtojen_nimet.items() %}
+          <label class="move-option">
+            <input type="radio" name="siirto" value="{{ tunnus }}" required>
+            <span>{{ nimi }}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+      <button class="button button-primary" type="submit">Tee siirto</button>
+    </form>
+
+    <form action="{{ url_for('lopeta_peli') }}" method="post">
+      <button class="button button-secondary" type="submit">Lopeta peli</button>
+    </form>
+  </section>
+{% endblock %}

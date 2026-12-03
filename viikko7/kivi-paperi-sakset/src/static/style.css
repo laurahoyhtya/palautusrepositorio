@@ -1,0 +1,169 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #202936;
+  background: #f2f5f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.page {
+  width: min(100% - 2rem, 42rem);
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+.site-header {
+  margin-bottom: 1.5rem;
+}
+
+.brand {
+  color: #173a68;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card {
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid #d5deea;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem #173a6814;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.mode-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.55rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.button-primary {
+  color: #fff;
+  background: #174f91;
+}
+
+.button-primary:hover {
+  background: #103c70;
+}
+
+.button-secondary {
+  margin-top: 1rem;
+  color: #263445;
+  background: #e8edf4;
+}
+
+.mode-button {
+  width: 100%;
+  text-align: left;
+}
+
+.score {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #f2f5f9;
+}
+
+.score h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  text-align: center;
+}
+
+.score-grid dt {
+  color: #526174;
+  font-size: 0.9rem;
+}
+
+.score-grid dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.last-round {
+  padding: 0.8rem;
+  border-left: 0.25rem solid #68a878;
+  background: #f2f8f3;
+}
+
+.move-form {
+  margin: 1rem 0;
+}
+
+.move-form fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.move-form legend {
+  margin-bottom: 0.75rem;
+  font-weight: 650;
+}
+
+.move-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #c8d2df;
+  border-radius: 0.55rem;
+  cursor: pointer;
+}
+
+.message {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #e8edf4;
+}
+
+.message-error {
+  color: #7d1717;
+  background: #fff0ef;
+}
+
+.message-info {
+  color: #173a68;
+  background: #eaf3ff;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #e3a72f;
+  outline-offset: 3px;
+}
