@@ -1,5 +1,6 @@
 import os
 from secrets import token_hex, token_urlsafe
+from time import monotonic
 
 from flask import (
     Flask,
@@ -19,12 +20,27 @@ from pelin_tehdas import PELIMUODOT, luo_peli
 def create_app(test_config=None):
     app = Flask(__name__)
     app.config.from_mapping(
-        SECRET_KEY=os.environ.get("FLASK_SECRET_KEY") or token_hex(32)
+        SECRET_KEY=os.environ.get("FLASK_SECRET_KEY") or token_hex(32),
+        GAME_SESSION_TTL_SECONDS=30 * 60,
     )
     if test_config is not None:
         app.config.update(test_config)
 
     app.extensions["kps_pelit"] = {}
+
+    @app.before_request
+    def siivoa_vanhentuneet_pelit():
+        pelit = app.extensions["kps_pelit"]
+        nyt = monotonic()
+        aikaraja = app.config["GAME_SESSION_TTL_SECONDS"]
+
+        for pelin_tunnus, pelisessio in tuple(pelit.items()):
+            if nyt - pelisessio["viimeksi_kaytetty"] >= aikaraja:
+                pelit.pop(pelin_tunnus, None)
+
+        nykyinen = pelit.get(session.get("pelin_tunnus"))
+        if nykyinen is not None:
+            nykyinen["viimeksi_kaytetty"] = nyt
 
     def nykyinen_pelisessio():
         pelit = app.extensions["kps_pelit"]
@@ -61,6 +77,7 @@ def create_app(test_config=None):
             "pelimuoto": pelimuoto,
             "ensimmainen_siirto": None,
             "viimeisin_kierros": None,
+            "viimeksi_kaytetty": monotonic(),
         }
         session["pelin_tunnus"] = pelin_tunnus
         return redirect(url_for("nayta_peli"))

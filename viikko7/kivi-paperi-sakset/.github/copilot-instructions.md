@@ -6,6 +6,7 @@
 - Run the game from the project root with `uv run python src/index.py`.
 - Run the web interface from the project root with `uv run python src/web_app.py`; it binds to `127.0.0.1:8000`. Keep it running in one terminal while running Robot tests in another.
 - Run the full HTTP acceptance suite with `uv run robotcode robot -d results tests/`.
+- Run unit tests for session expiry and AI behavior with `PYTHONPATH=src uv run python -m unittest discover -s tests`.
 - Run one test by long name with `uv run robotcode robot -d results -bl 'Tests.Web Ui.Home Page Lists All Game Modes' tests/`.
 - There are no build or lint commands. Robot tests use RequestsLibrary to exercise server-rendered pages, form routes, game modes, and session behavior; they do not drive a browser.
 
