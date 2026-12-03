@@ -88,6 +88,10 @@ def create_app(test_config=None):
             return redirect(url_for("etusivu"))
 
         peli = pelisessio["peli"]
+        if peli.peli_ohi:
+            flash("Peli on jo päättynyt. Aloita uusi peli.", "info")
+            return redirect(url_for("nayta_peli"))
+
         siirto = request.form.get("siirto")
         if not peli.onko_ok_siirto(siirto):
             flash("Valitse siirroksi kivi, paperi tai sakset.", "error")

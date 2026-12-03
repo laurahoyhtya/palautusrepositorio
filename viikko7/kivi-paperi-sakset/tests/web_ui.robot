@@ -41,6 +41,47 @@ Improved AI Round Updates Moves And Score
     ...    Edellinen kierros:\\s*Pelaaja 1 valitsi\\s*Paperi ja\\s*Pelaaja 2 valitsi\\s*Kivi\\.
     Score Should Be    ${page}    1    0    0
 
+First Player Reaches Five Wins And Game Stops
+    Start Game    b
+    Submit Move    s
+    Submit Move    k
+    Submit Move    p
+    Submit Move    s
+    ${page}=    Submit Move    k
+
+    Should Contain    ${page}    Peli päättyi!
+    Should Contain    ${page}    Pelaaja 1 saavutti viisi voittoa.
+    Should Contain    ${page}    Valitse uusi peli
+    Should Not Contain    ${page}    Tee siirto
+    Score Should Be    ${page}    5    0    0
+
+    ${page}=    Submit Move    s
+    Should Contain    ${page}    Peli on jo päättynyt.
+    Score Should Be    ${page}    5    0    0
+
+Second Player Reaches Five Wins
+    Start Game    b
+    Submit Move    k
+    Submit Move    p
+    Submit Move    s
+    Submit Move    k
+    ${page}=    Submit Move    p
+
+    Should Contain    ${page}    Pelaaja 2 saavutti viisi voittoa.
+    Should Not Contain    ${page}    Tee siirto
+    Score Should Be    ${page}    0    5    0
+
+Tied Rounds Do Not Count Toward Five Wins
+    Start Game    a
+    FOR    ${ties}    IN RANGE    1    6
+        Submit Move    k
+        ${page}=    Submit Move    k
+        Score Should Be    ${page}    0    0    ${ties}
+    END
+
+    Should Not Contain    ${page}    Peli päättyi!
+    Should Contain    ${page}    Tee siirto
+
 Player Versus Player Scores Only After Both Moves
     ${page}=    Start Game    a
     ${page}=    Submit Move    k

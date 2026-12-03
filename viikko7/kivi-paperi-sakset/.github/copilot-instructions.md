@@ -13,7 +13,7 @@
 
 - `src/index.py` is the console entry point. It reads a game-mode choice and delegates creation to `pelin_tehdas.luo_peli`, which selects player-vs-player, basic-AI, or improved-AI play.
 - `src/web_app.py` creates the Flask app and handles browser routes. It keeps active game objects in process memory, keyed by a signed browser session; ending the game removes the object.
-- `KiviPaperiSakset` in `src/kivi_paperi_sakset.py` owns move validation and the shared single-round operation. `pelaa()` adapts that operation to console input/output, while the web routes call `pelaa_kierros()` directly.
+- `KiviPaperiSakset` in `src/kivi_paperi_sakset.py` owns move validation, the shared single-round operation, and the five-win finish condition. `pelaa()` adapts that operation to console input/output, while the web routes call `pelaa_kierros()` directly.
 - `Tuomari` in `src/tuomari.py` remains the shared scoring authority. `pelin_tehdas.PELIMUODOT` is the source for mode names and game classes used by both interfaces.
 - `KPSTekoaly` adapts existing AI strategies to the shared round operation. `Tekoaly` cycles through moves; `TekoalyParannettu` remembers up to ten player moves and uses observed transitions to choose a counter-move.
 

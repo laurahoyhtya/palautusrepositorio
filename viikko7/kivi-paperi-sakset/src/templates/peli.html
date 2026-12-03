@@ -33,31 +33,42 @@
       </p>
     {% endif %}
 
-    {% if pelisessio.peli.toinen_pelaaja_on_ihminen
-          and pelisessio.ensimmainen_siirto is not none %}
-      <h2>Toisen pelaajan vuoro</h2>
-      <p>Ensimmäinen pelaaja on tehnyt siirtonsa. Siirrä vuoro toiselle pelaajalle.</p>
-    {% elif pelisessio.peli.toinen_pelaaja_on_ihminen %}
-      <h2>Ensimmäisen pelaajan vuoro</h2>
+    {% if pelisessio.peli.peli_ohi %}
+      <section class="game-over" aria-live="polite">
+        <h2>Peli päättyi!</h2>
+        <p>Pelaaja {{ pelisessio.peli.voittaja }} saavutti viisi voittoa.</p>
+      </section>
     {% else %}
-      <h2>Sinun vuorosi</h2>
+      {% if pelisessio.peli.toinen_pelaaja_on_ihminen
+            and pelisessio.ensimmainen_siirto is not none %}
+        <h2>Toisen pelaajan vuoro</h2>
+        <p>Ensimmäinen pelaaja on tehnyt siirtonsa. Siirrä vuoro toiselle pelaajalle.</p>
+      {% elif pelisessio.peli.toinen_pelaaja_on_ihminen %}
+        <h2>Ensimmäisen pelaajan vuoro</h2>
+      {% else %}
+        <h2>Sinun vuorosi</h2>
+      {% endif %}
+
+      <form class="move-form" action="{{ url_for('pelaa_siirto') }}" method="post">
+        <fieldset>
+          <legend>Valitse siirto</legend>
+          {% for tunnus, nimi in siirtojen_nimet.items() %}
+            <label class="move-option">
+              <input type="radio" name="siirto" value="{{ tunnus }}" required>
+              <span>{{ nimi }}</span>
+            </label>
+          {% endfor %}
+        </fieldset>
+        <button class="button button-primary" type="submit">Tee siirto</button>
+      </form>
     {% endif %}
 
-    <form class="move-form" action="{{ url_for('pelaa_siirto') }}" method="post">
-      <fieldset>
-        <legend>Valitse siirto</legend>
-        {% for tunnus, nimi in siirtojen_nimet.items() %}
-          <label class="move-option">
-            <input type="radio" name="siirto" value="{{ tunnus }}" required>
-            <span>{{ nimi }}</span>
-          </label>
-        {% endfor %}
-      </fieldset>
-      <button class="button button-primary" type="submit">Tee siirto</button>
-    </form>
-
     <form action="{{ url_for('lopeta_peli') }}" method="post">
-      <button class="button button-secondary" type="submit">Lopeta peli</button>
+      {% if pelisessio.peli.peli_ohi %}
+        <button class="button button-secondary" type="submit">Valitse uusi peli</button>
+      {% else %}
+        <button class="button button-secondary" type="submit">Lopeta peli</button>
+      {% endif %}
     </form>
   </section>
 {% endblock %}

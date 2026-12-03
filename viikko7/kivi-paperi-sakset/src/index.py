@@ -14,7 +14,7 @@ def main():
             break
 
         print(
-            "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
+            "Peli loppuu, kun siirto on virheellinen tai jompikumpi pelaajista saavuttaa viisi voittoa."
         )
         peli.pelaa()
 

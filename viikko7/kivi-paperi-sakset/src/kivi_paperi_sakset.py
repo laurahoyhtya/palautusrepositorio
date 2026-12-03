@@ -12,6 +12,7 @@ SIIRTOJEN_NIMET = {
 
 class KiviPaperiSakset(ABC):
     toinen_pelaaja_on_ihminen = False
+    VOITTOON_TARVITTAVAT_PISTEET = 5
 
     def __init__(self):
         self._tuomari = Tuomari()
@@ -23,6 +24,18 @@ class KiviPaperiSakset(ABC):
             "tokan_pisteet": self._tuomari.tokan_pisteet,
             "tasapelit": self._tuomari.tasapelit,
         }
+
+    @property
+    def voittaja(self):
+        if self._tuomari.ekan_pisteet >= self.VOITTOON_TARVITTAVAT_PISTEET:
+            return 1
+        if self._tuomari.tokan_pisteet >= self.VOITTOON_TARVITTAVAT_PISTEET:
+            return 2
+        return None
+
+    @property
+    def peli_ohi(self):
+        return self.voittaja is not None
 
     @staticmethod
     def onko_ok_siirto(siirto):
@@ -43,11 +56,18 @@ class KiviPaperiSakset(ABC):
 
             self._ilmoita_toisen_siirto(tokan_siirto)
             print(self._tuomari)
+            if self.peli_ohi:
+                break
 
+        if self.voittaja is not None:
+            print(f"Pelaaja {self.voittaja} voitti pelin!")
         print("Kiitos!")
         print(self._tuomari)
 
     def pelaa_kierros(self, ekan_siirto, tokan_siirto=None):
+        if self.peli_ohi:
+            raise ValueError("Peli on jo päättynyt.")
+
         if not self.onko_ok_siirto(ekan_siirto):
             raise ValueError("Siirron pitää olla k, p tai s.")
 

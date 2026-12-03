@@ -116,6 +116,12 @@ h1 {
   background: #f2f8f3;
 }
 
+.game-over {
+  padding: 0.8rem;
+  border-left: 0.25rem solid #174f91;
+  background: #eaf3ff;
+}
+
 .move-form {
   margin: 1rem 0;
 }
