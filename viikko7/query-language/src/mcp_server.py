@@ -19,8 +19,10 @@ def top_scorers(how_many: int) -> list[str]:
 def team_players(team: str) -> list[str]:
     """Return all players whose team code exactly matches `team`.
 
-    Use this tool to list a team's roster from the NHL 2024-25 season. Team
-    codes are case-sensitive, for example `NYR` or `EDM`.
+    Use this tool to list a team's full roster from the NHL 2024-25 season when
+    no statistical filters are requested. For conditions on goals, assists,
+    or points, use `query_players` instead. Team codes are case-sensitive, for
+    example `NYR` or `EDM`.
     """
     return [str(player) for player in stats.team(team)]
 
